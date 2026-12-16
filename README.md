@@ -1,19 +1,17 @@
 # Mic Check
 
-A static voice-acting directory.
+Voice acting directory with 26 opportunities and 44 character profiles across eight projects.
 
-## GitHub Pages
+## Update your existing GitHub Pages site
 
-1. Create a repository named mic-check on GitHub.
-2. Upload all files from this ZIP to the repository root.
-3. Open Settings > Pages. Select Deploy from a branch, then main and /(root).
-4. Save. GitHub displays your public website link when deployment finishes.
-5. Add the URL to the repository About section. Use Customize your pins on your profile to pin this repository.
+Extract this ZIP. In your mic-check repository select Add file / Upload files. Upload index.html, style.css, app.js, opportunities.js, characters.js and favicon.svg into the root, replacing the existing versions and adding characters.js. Commit the changes. Existing GitHub Pages settings can keep using main and /(root). Wait for the deployment to finish, then reload the site.
 
-## Edit
+## Character profiles
 
-Update opportunities.js to revise listing content and deadlines. No build step is needed. Open index.html to preview locally.
+Meet the characters opens a compact searchable list. Profiles show fictional character age, voice, accent, personality and short audition notes. Character ages are not applicant eligibility. Only roles marked open in characters.js render. Closed roles and unpaid extras are excluded; future castings are labelled.
 
-## Content
+Research and role status checked 16 December 2026. Availability is a snapshot, not a live feed. Check official listings for all terms.
 
-Research checked 16 December 2026. Availability is not live-synced. Check organisers for full eligibility and terms. Age limits and payment amounts are omitted by request. Favourites are saved on the visitor device.
+## Local use
+
+Open index.html in your browser. No build step is required. To edit content update opportunities.js and characters.js.
