@@ -40,10 +40,11 @@
     const date = deadline(item);
     const color = {'Minecraft':'cat-minecraft','Competitions':'cat-competitions','Platforms':'cat-platforms','Games & fantasy':'cat-games'}[item.category] || '';
     const pressed = saved.has(item.id);
+    const essentialNote = ['jewel', 'fubar', 'exekiller', 'acx'].includes(item.id) ? `<p class="card-note">${escape(item.note)}</p>` : '';
     const roles = openCharacters(item.id);
     const roleButton = roles.length ? `<button class="meet-characters" data-characters="${item.id}"><span class="character-symbol" aria-hidden="true">✦</span><span>Meet the characters</span><b>${roles.length}</b></button>` : '';
     const action = state === 'Past deadline' ? 'View listing' : item.kind === 'Platform' ? 'Explore platform' : item.kind === 'Competition' ? 'View entry details' : 'View audition';
-    return `<article class="card ${item.featured ? 'featured' : ''}"><div class="card-top"><div class="category-line"><span class="category-pill ${color}">${escape(item.category)}</span><button class="save" data-save="${item.id}" aria-pressed="${pressed}" aria-label="${pressed ? 'Unsave' : 'Save'} ${escape(item.title)}">${pressed ? '♥' : '♡'}</button></div><h3>${escape(item.title)}</h3><p class="subtitle">${escape(item.subtitle)}</p><p class="card-summary">${escape(item.summary)}</p><div class="mini-tags"><span>${escape(item.access)}</span><span>${escape(item.region)}</span></div></div><div class="deadline"><div><strong>${escape(date.date)}</strong><span>${escape(date.time)}</span></div><span class="status ${state === 'Past deadline' ? 'closed' : state.startsWith('Opens') ? 'upcoming' : ''}">${state}</span></div><details><summary>What you’ll need</summary><p>${escape(item.voice)}</p><ul>${item.needs.map(need=>`<li>${escape(need)}</li>`).join('')}</ul><p class="card-note">${escape(item.note)}</p></details>${roleButton}<div class="card-action"><a class="apply" href="${escape(item.url)}" target="_blank" rel="noopener noreferrer">${action}</a></div></article>`;
+    return `<article class="card ${item.featured ? 'featured' : ''}"><div class="card-top"><div class="category-line"><span class="category-pill ${color}">${escape(item.category)}</span><button class="save" data-save="${item.id}" aria-pressed="${pressed}" aria-label="${pressed ? 'Unsave' : 'Save'} ${escape(item.title)}">${pressed ? '♥' : '♡'}</button></div><h3>${escape(item.title)}</h3><p class="subtitle">${escape(item.subtitle)}</p><p class="card-summary">${escape(item.summary)}</p><div class="mini-tags"><span>${escape(item.access)}</span><span>${escape(item.region)}</span></div></div><div class="deadline"><div><strong>${escape(date.date)}</strong><span>${escape(date.time)}</span></div><span class="status ${state === 'Past deadline' ? 'closed' : state.startsWith('Opens') ? 'upcoming' : ''}">${state}</span></div><details><summary>What you’ll need</summary><p>${escape(item.voice)}</p><ul>${item.needs.map(need=>`<li>${escape(need)}</li>`).join('')}</ul>${essentialNote}</details>${roleButton}<div class="card-action"><a class="apply" href="${escape(item.url)}" target="_blank" rel="noopener noreferrer">${action}</a></div></article>`;
   }
   function render() {
     const query = $('search').value.trim().toLowerCase();
@@ -61,7 +62,7 @@
     if ($('sort').value === 'deadline') list.sort((a,b)=>(a.date ? new Date(a.date).getTime() : Infinity) - (b.date ? new Date(b.date).getTime() : Infinity));
     $('cards').innerHTML = list.map(card).join('');
     $('empty').hidden = list.length !== 0;
-    $('result-count').innerHTML = `<strong>${list.length}</strong> ${list.length === 1 ? 'opportunity' : 'opportunities'} in your mix`;
+    $('result-count').innerHTML = `<strong>${list.length}</strong> ${list.length === 1 ? 'opportunity' : 'opportunities'}`;
     $('saved-count').textContent = saved.size;
     document.querySelectorAll('[data-category]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.category === category));
   }
@@ -75,7 +76,7 @@
       const gender = /^male\b/i.test(role.voice) ? 'male' : /female|feminine/i.test(role.voice) ? 'female' : 'other';
       return (!query || text.includes(query)) && (voice === 'all' || gender === voice);
     });
-    $('character-count').textContent = `${list.length} of ${allRoles.length} characters · Open when checked on 16 December 2026`;
+    $('character-count').textContent = `${list.length} of ${allRoles.length} · Open at check, 16 Dec 2026`;
     $('character-list').innerHTML = list.map(role => `<details class="character-row"><summary><span class="character-avatar" aria-hidden="true">${escape(role.name.slice(0,1))}</span><span class="character-row-title"><strong>${escape(role.name)}</strong><span>${escape(role.age)} · ${escape(role.voice)} · ${escape(role.type)}</span></span><span class="character-expand" aria-hidden="true">+</span></summary><div class="character-body"><p class="character-description">${escape(role.description)}</p><dl><div><dt>Voice & personality</dt><dd>${escape(role.traits)}</dd></div><div><dt>Accent / language</dt><dd>${escape(role.accent)}</dd></div></dl>${role.note ? `<p class="character-note">${escape(role.note)}</p>` : ''}<a href="${escape(characterProject.url)}" target="_blank" rel="noopener noreferrer" class="character-role-link" aria-label="View official listing for ${escape(role.name)}">Official audition details</a></div></details>`).join('');
     $('character-empty').hidden = list.length !== 0;
   }
@@ -85,8 +86,9 @@
     characterTrigger = trigger;
     $('character-title').textContent = characterProject.title;
     $('character-intro').textContent = status(characterProject) === 'Past deadline'
-      ? 'This project’s deadline has passed. These characters were open at the last source check; confirm any extension with the creator.'
-      : 'Find a voice that feels like yours. Tap a character for a short profile and audition notes.';
+      ? 'Deadline passed. Confirm any extension with the creator.'
+      : '';
+    $('character-intro').hidden = !$('character-intro').textContent;
     $('character-search').value = '';
     $('character-voice').value = 'all';
     $('character-source').href = characterProject.url;
